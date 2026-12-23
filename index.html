@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KALI-OS v5.0 ULTIMATE // Global Cyber Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- VIBRANT COLORFUL ONBOARDING WELCOME SCREEN -->
+  <div id="welcomeOverlay" class="welcome-backdrop">
+    <div class="welcome-card">
+      <div class="welcome-glow-bar"></div>
+      <div class="welcome-top-badge">✨ GLOBAL CYBERSECURITY & LINUX ACADEMY ✨</div>
+      <h1 class="welcome-title">KALI-OS <span>v5.0</span></h1>
+      <p class="welcome-subtitle">صمّمي هويتكِ الرقمية، اختاري لغتكِ، وابدئي رحلة احتراف الشبكات والاختراق الأخلاقي!</p>
+
+      <!-- Step 1: Choose Language -->
+      <div class="welcome-group">
+        <label>🌍 1. اختاري لغة المنصة / Choose Language:</label>
+        <div class="lang-pills">
+          <button type="button" class="lang-pill active" onclick="pickWelcomeLang('ar', this)">🇩🇿 العربية</button>
+          <button type="button" class="lang-pill" onclick="pickWelcomeLang('en', this)">🇬🇧 English</button>
+          <button type="button" class="lang-pill" onclick="pickWelcomeLang('fr', this)">🇫🇷 Français</button>
+          <button type="button" class="lang-pill" onclick="pickWelcomeLang('es', this)">🇪🇸 Español</button>
+          <button type="button" class="lang-pill" onclick="pickWelcomeLang('ru', this)">🇷🇺 Русский</button>
+          <button type="button" class="lang-pill" onclick="pickWelcomeLang('zh', this)">🇨🇳 中文</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Enter Codename -->
+      <div class="welcome-group">
+        <label>👤 2. اكتبي اسمكِ أو لقبكِ الرقمي (Codename):</label>
+        <input type="text" id="agentNameInput" class="welcome-input" placeholder="مثال: CyberQueen / حنان / Shadow..." maxlength="22">
+      </div>
+
+      <!-- Step 3: Choose Avatar & Specialty -->
+      <div class="welcome-group">
+        <label>🎭 3. اختاري الأفاتار والتخصص:</label>
+        <div class="avatar-grid">
+          <button type="button" class="avatar-choice active" onclick="pickAvatar('🐉', 'Cyber Dragon', this)">
+            <span class="av-emoji">🐉</span><small>Cyber Dragon</small>
+          </button>
+          <button type="button" class="avatar-choice" onclick="pickAvatar('🦊', 'Net Explorer', this)">
+            <span class="av-emoji">🦊</span><small>Net Explorer</small>
+          </button>
+          <button type="button" class="avatar-choice" onclick="pickAvatar('👾', 'Code Phantom', this)">
+            <span class="av-emoji">👾</span><small>Code Phantom</small>
+          </button>
+          <button type="button" class="avatar-choice" onclick="pickAvatar('🦄', 'Crypto Star', this)">
+            <span class="av-emoji">🦄</span><small>Crypto Star</small>
+          </button>
+        </div>
+      </div>
+
+      <button class="launch-btn" onclick="launchAcademy()">🚀 ابدئي المغامرة الآن / LAUNCH SYSTEM</button>
+    </div>
+  </div>
+
+  <!-- Top Cyber Hacker HUD -->
+  <header class="kali-header">
+    <div class="logo-area">
+      <span class="dragon-icon" id="hudAvatar">🐉</span>
+      <div>
+        <h1>KALI-OS <span class="ver-tag">v5.0</span> <span class="agent-badge" id="hudAgentBadge">Agent: Guest</span></h1>
+        <small id="subHeaderText">منصة التدريب التفاعلية للشبكات، لينكس، والأمن السيبراني</small>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn" id="btnGuideMode" onclick="switchMode('guide')">🗺️ دليل المبتدئ</button>
+      <button class="mode-btn active" id="btnLearnMode" onclick="switchMode('learn')">📚 الدروس (6)</button>
+      <button class="mode-btn" id="btnQuizMode" onclick="switchMode('quiz')">🧠 الاختبار (15)</button>
+      <button class="mode-btn" id="btnLabMode" onclick="switchMode('lab')">💻 التيرمينال (15)</button>
+            <button class="mode-btn" id="btnCommsMode" onclick="switchMode('comms')">🎙️ غرفة الصوت (Live)</button>
+      <button class="mode-btn" id="btnShopMode" onclick="switchMode('shop')">🛒 المتجر (<span id="hudGemsCount">50</span> 💎)</button>
+      <button class="mode-btn" id="btnArcadeMode" onclick="switchMode('arcade')">🎮 ألعاب الهاكر</button>
+
+      <select id="langSelector" class="lang-select" onchange="changeLanguage(this.value)">
+        <option value="ar">🇩🇿 العربية (AR)</option>
+        <option value="en">🇬🇧 English (EN)</option>
+        <option value="fr">🇫🇷 Français (FR)</option>
+        <option value="es">🇪🇸 Español (ES)</option>
+        <option value="ru">🇷🇺 Русский (RU)</option>
+        <option value="zh">🇨🇳 中文 (ZH)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- SECTION 0: BEGINNER'S ROADMAP -->
+  <main id="guideSection" class="quiz-layout" style="display: none;">
+    <div class="lesson-viewer" style="max-width: 900px; margin: 0 auto; width: 100%;" id="guideContent"></div>
+  </main>
+
+  <!-- SECTION 1: LEARNING ACADEMY -->
+  <main id="learnSection" class="academy-layout">
+    <aside class="topics-sidebar">
+      <div class="sidebar-title" id="sidebarUnitsTitle">📂 وحدات التدريب (6 أقسام)</div>
+      
+      <button class="topic-btn active" data-topic="networking" onclick="loadTopic('networking', this)">
+        <span class="t-icon">🌐</span>
+        <div>
+          <strong id="nav-net">1. الشبكات العميقة</strong>
+          <small>OSI Model, IP, Ports, DNS</small>
+        </div>
+      </button>
+
+      <button class="topic-btn" data-topic="os_linux" onclick="loadTopic('os_linux', this)">
+        <span class="t-icon">🐧</span>
+        <div>
+          <strong id="nav-os">2. أنظمة التشغيل ولينكس</strong>
+          <small>Kernel, /etc/passwd, chmod, apt</small>
+        </div>
+      </button>
+
+      <button class="topic-btn" data-topic="commands" onclick="loadTopic('commands', this)">
+        <span class="t-icon">⌨️</span>
+        <div>
+          <strong id="nav-cmd">3. قاموس أوامر لينكس</strong>
+          <small>pwd, ls, grep, find, curl, netstat</small>
+        </div>
+      </button>
+
+      <button class="topic-btn" data-topic="kali_tools" onclick="loadTopic('kali_tools', this)">
+        <span class="t-icon">🛡️</span>
+        <div>
+          <strong id="nav-tools">4. ترسانة أدوات كالي</strong>
+          <small>Nmap, Gobuster, SQLmap, Hydra</small>
+        </div>
+      </button>
+
+      <button class="topic-btn" data-topic="web_sec" onclick="loadTopic('web_sec', this)">
+        <span class="t-icon">🕸️</span>
+        <div>
+          <strong id="nav-web">5. ثغرات الويب (OWASP)</strong>
+          <small>SQL Injection, XSS, Brute Force</small>
+        </div>
+      </button>
+
+      <button class="topic-btn" data-topic="methodology" onclick="loadTopic('methodology', this)">
+        <span class="t-icon">🧭</span>
+        <div>
+          <strong id="nav-meth">6. خطوات اختبار الاختراق</strong>
+          <small>Recon -> Scan -> Exploit -> Report</small>
+        </div>
+      </button>
+
+      <div class="mentor-box">
+        <div class="mentor-header">
+          <span>🎧 Cipher Voice Mentor (EN)</span>
+          <button class="stop-voice-btn" onclick="stopVoice()">⏹️ Stop</button>
+        </div>
+        <p id="mentorStatus">Click <b>🔊 Listen</b> on any card for English audio explanation!</p>
+      </div>
+    </aside>
+
+    <section class="lesson-viewer" id="lessonContent"></section>
+  </main>
+
+  <!-- SECTION 2: INTERACTIVE QUIZ -->
+  <main id="quizSection" class="quiz-layout" style="display: none;">
+    <div class="lesson-viewer" style="max-width: 820px; margin: 0 auto; width: 100%;">
+      <div class="lesson-header">
+        <h2 id="quizHeaderTitle">🧠 اختبار تقييم المستوى (15 سؤال)</h2>
+        <span class="ver-tag" id="quizScoreBadge">0 / 15</span>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </main>
+
+  <!-- SECTION 3: PRACTICAL TERMINAL LAB -->
+  <main id="labSection" class="lab-layout" style="display: none;">
+    <aside class="lab-missions">
+      <div class="sidebar-title" id="labSidebarTitle">🎯 التحديات العملية</div>
+      <div id="missionsContainer" style="max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+    </aside>
+
+    <section class="terminal-wrapper">
+      <div class="term-bar">
+        <span>🐉 root@kali-os:~ (Interactive Cyber Terminal)</span>
+        <span class="badge-live">ONLINE</span>
+      </div>
+      <div class="term-screen" id="termOutput">
+        <div class="term-info">[SYSTEM] Welcome! Click Copy next to any mission and press Enter.</div>
+      </div>
+      <div class="term-input-line">
+        <span class="kali-prompt" id="promptPath">┌──(root㉿kali-os)-[~]<br>└─#</span>
+        <input type="text" id="termInput" placeholder="Type command here..." autocomplete="off">
+      </div>
+    </section>
+  </main>
+  <!-- GRADUATION CERTIFICATE MODAL (v5.5) -->
+       <!-- SECTION 4: LIVE VOICE & SQUAD COMMS ROOM -->
+  <main id="commsSection" class="quiz-layout" style="display: none;">
+    <div class="lesson-viewer" style="max-width: 900px; margin: 0 auto; width: 100%;">
+      <div class="lesson-header">
+        <h2>🎙️ غرفة التواصل الصوتي والنصي (Live Cyber Squad)</h2>
+        <span class="badge-live">LIVE SQUAD CHANNEL</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: stretch;">
+        <div style="background: #050a14; border: 1px solid #38bdf8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: center;">
+          <div>
+            <div style="font-size: 2.6rem; margin-bottom: 6px;">🎧📡</div>
+            <h3 style="color: #38bdf8; margin-bottom: 8px;">قناة الصوت المباشرة</h3>
+            <p style="color: #94a3b8; font-size: 0.84rem; line-height: 1.6;">
+              افتحي قناة الصوت الجماعية وتحدثي بالمايك مع صديقاتك أو المتدربين أثناء حل تحديات التيرمينال!
+            </p>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                      <a href="https://vdo.ninja" target="_blank" class="launch-btn" style="text-decoration: none; display: block; font-size: 0.92rem;">
+              🎙️ فتح المايك والانضمام للصوت
+            </a>
+
+            <small style="color: #64748b; font-size: 0.75rem;">يعمل مجاناً بدون تسجيل دخول (VDO.Ninja WebRTC)</small>
+          </div>
+        </div>
+
+        <div style="background: #040811; border: 1px solid #10b981; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; height: 340px;">
+          <div style="background: #07121e; padding: 8px 14px; font-size: 0.82rem; color: #34d399; font-weight: 700; border-bottom: 1px solid rgba(16,185,129,0.2);">
+            💬 دردشة المتدربين المباشرة (#kali-general)
+          </div>
+          <div id="squadChatFeed" style="flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem;">
+            <div style="background: rgba(56,189,248,0.1); padding: 8px 10px; border-radius: 8px; border-right: 3px solid #38bdf8;">
+              <strong style="color:#38bdf8;">Cipher Mentor:</strong> مرحباً بكم في غرفة الفريق! اسألوا هنا عن أي أمر في لينكس أو الشبكات.
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; padding: 10px; background: #07101c; border-top: 1px solid rgba(16,185,129,0.2);">
+            <input type="text" id="squadChatInput" placeholder="اكتبي رسالتك للفريق..." style="flex:1; background:#03060c; border:1px solid #10b981; color:#fff; padding:8px 12px; border-radius:8px; font-family:'Cairo',sans-serif; outline:none;">
+            <button class="practice-jump-btn" onclick="sendSquadMsg()">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- SECTION 5: CYBER WALLET & VIP SHOP -->
+  <main id="shopSection" class="quiz-layout" style="display: none;">
+    <div class="lesson-viewer" style="max-width: 900px; margin: 0 auto; width: 100%;">
+      <div class="lesson-header">
+        <h2>💎 المحفظة الرقمية ومتجر الامتيازات (Cyber Wallet & VIP Shop)</h2>
+        <span class="ver-tag" style="font-size: 0.95rem; padding: 5px 14px;">رصيدكِ الحالي: <strong id="walletBalanceBig">50</strong> 💎</span>
+      </div>
+      <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px;">
+        اربح الجواهر عبر الإجابة الصحيحة في الاختبار (<b>+25 💎</b>) أو حل تحديات التيرمينال (<b>+50 💎</b>)، واستبدلها بأفاتارات أسطورية وألوان واجهة حصرية!
+      </p>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>👑 أفاتار الأسطورة (Cyber King)</h3>
+          <p>افتحي الأفاتار الملكي النادر ليظهر بجانب اسمكِ في الشريط العلوي وفي الدردشة الجماعية.</p>
+          <button class="launch-btn" style="margin-top: 12px; font-size: 0.88rem;" onclick="buyShopReward('avatar_king', 100, '👑', 'Cyber Legend')">شراء بـ 100 💎</button>
+        </div>
+
+        <div class="info-card">
+          <h3>👽 أفاتار الفضائي (Alien Hacker)</h3>
+          <p>أفاتار الغموض الفضائي لمحترفي فك التشفير والشبكات العميقة.</p>
+          <button class="launch-btn" style="margin-top: 12px; font-size: 0.88rem;" onclick="buyShopReward('avatar_alien', 150, '👽', 'Alien Overlord')">شراء بـ 150 💎</button>
+        </div>
+
+        <div class="info-card">
+          <h3>🔴 ثيم الفريق الأحمر (Red Team Theme)</h3>
+          <p>غيّري ألوان النظام بالكامل إلى الأحمر القرمزي الخاص بفرق الهجوم السيبراني (Red Team).</p>
+          <button class="launch-btn" style="margin-top: 12px; font-size: 0.88rem; background: linear-gradient(90deg, #dc2626, #9333ea);" onclick="buyShopReward('theme_red', 120, null, null)">تفعيل الثيم بـ 120 💎</button>
+        </div>
+
+        <div class="info-card">
+          <h3>🟣 ثيم النيون البنفسجي (Cyberpunk Neon)</h3>
+          <p>حوّلي الواجهة إلى ألوان النيون البنفسجية الساحرة والمضيئة.</p>
+          <button class="launch-btn" style="margin-top: 12px; font-size: 0.88rem; background: linear-gradient(90deg, #7c3aed, #ec4899);" onclick="buyShopReward('theme_purple', 120, null, null)">تفعيل الثيم بـ 120 💎</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SECTION 6: CYBER ARCADE MINI-GAMES -->
+  <main id="arcadeSection" class="quiz-layout" style="display: none;">
+    <div class="lesson-viewer" style="max-width: 960px; margin: 0 auto; width: 100%;">
+      <div class="lesson-header">
+        <h2>🎮 صالة ألعاب الهاكر المصغرة (Cyber Arcade — اربح الجواهر!)</h2>
+        <span class="ver-tag">PLAY & EARN 💎</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Game 1: PIN Cracker -->
+        <div class="info-card" style="border-color: #38bdf8;">
+          <h3>🔐 1. كسر القفل الرقمي (PIN Cracker)</h3>
+          <p>خمّن الرمز السري المكون من <b>4 أرقام مختلفة</b> (مثل 4819). 🟩 = مكان صحيح، 🟨 = رقم صحيح بمكان خاطئ.</p>
+          <div style="display:flex; gap:6px; margin:10px 0;">
+            <input type="text" id="pinGuessInput" maxlength="4" placeholder="1234" style="width:90px; text-align:center; background:#03060c; border:1px solid #38bdf8; color:#34d399; font-family:'JetBrains Mono',monospace; font-size:1.1rem; border-radius:8px; padding:6px;">
+            <button class="practice-jump-btn" onclick="checkPinGuess()">فحص الرمز</button>
+            <button class="mode-btn" style="padding:6px 10px;" onclick="resetPinGame()">🔄 جديد</button>
+          </div>
+          <div id="pinGameLog" style="font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:#cbd5e1; max-height:110px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Game 2: Cyber Fortune Wheel -->
+        <div class="info-card" style="border-color: #a855f7; text-align:center;">
+          <h3>🎡 2. عجلة الحظ السيبرانية (Cyber Spin)</h3>
+          <p>أدِر عجلة الحظ السيبرانية وجرّب حظك لربح جواهر مجانية فورية!</p>
+          <div id="spinWheelDisplay" style="font-size:2.4rem; margin:12px 0; font-weight:800; color:#c084fc;">🎰 READY</div>
+          <button class="launch-btn" id="spinBtn" style="font-size:0.92rem;" onclick="spinCyberWheel()">🎡 تدوير العجلة الآن</button>
+        </div>
+
+        <!-- Game 3: Malware Hunter -->
+        <div class="info-card" style="border-color: #f43f5e; text-align:center;">
+          <h3>👾 3. صائد الفيروسات السريع (12 ثانية)</h3>
+          <p>اضغط على الفيروس <b>🦠</b> بأقصى سرعة قبل انتهاء الوقت لربح <b>+5 💎</b> عن كل فيروس!</p>
+          <div style="display:flex; justify-content:space-around; font-size:0.85rem; color:#fb7185; font-weight:700; margin:6px 0;">
+            <span>الوقت: <b id="malwareTimer">12</b>s</span>
+            <span>الصيد: <b id="malwareHits">0</b> 🦠</span>
+          </div>
+          <div id="malwareArena" style="height:95px; background:#03060c; border:1px dashed #f43f5e; border-radius:10px; position:relative; overflow:hidden; margin-bottom:8px;"></div>
+          <button class="practice-jump-btn" style="background:linear-gradient(90deg,#e11d48,#9333ea); width:100%;" onclick="startMalwareGame()">🚀 ابدأ الصيد</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="certOverlay" class="welcome-backdrop" style="display: none; z-index: 1000;">
+    <div class="welcome-card cert-frame" style="max-width: 620px; border-width: 3px;">
+      <div class="welcome-top-badge" id="certTopBadge">🏆 OFFICIAL CYBERSECURITY CERTIFICATE 🏆</div>
+      <div style="font-size: 3.2rem; margin: 6px 0;" id="certAvatar">🐉</div>
+      <h2 class="welcome-title" id="certMainTitle" style="font-size: 1.75rem;">شهادة اجتياز أكاديمية KALI-OS</h2>
+      <p id="certBodyText" style="color: #e2e8f0; font-size: 0.96rem; line-height: 1.7; margin: 10px 0;">
+        تُمنح هذه الشهادة المعتمدة إلى المتدرب/ة المتميز/ة:
+      </p>
+      <div id="certAgentName" style="font-size: 1.55rem; font-weight: 800; color: #34d399; text-shadow: 0 0 15px rgba(52, 211, 153, 0.5); margin: 6px 0;">
+        Cyber Hero
+      </div>
+      <div id="certDetailsBox" style="background: rgba(16, 185, 129, 0.1); border: 1px dashed #34d399; padding: 10px; border-radius: 12px; margin: 14px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #7dd3fc;">
+        MISSIONS: 15 / 15 COMPLETED • QUIZ SCORE: 15 / 15 • RANK: JUNIOR PENTESTER
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button class="launch-btn" style="flex: 1;" onclick="window.print()">🖨️ طباعة / حفظ الشهادة (PDF)</button>
+        <button class="mode-btn" style="padding: 12px 18px;" onclick="document.getElementById('certOverlay').style.display='none'">✖ إغلاق</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com"></script>
+
+  <script src="app.js"></script>
+    <script>
+            const WELCOME_I18N = {
+      ar: { dir: "rtl", sub: "صمّمي هويتكِ الرقمية، اختاري لغتكِ، وابدئي رحلة احتراف الشبكات والاختراق الأخلاقي!", l1: "🌍 1. اختاري لغة المنصة:", l2: "👤 2. اكتبي اسمكِ أو لقبكِ الرقمي (Codename):", ph: "مثال: CyberQueen / حنان / Shadow...", l3: "🎭 3. اختاري الأفاتار والتخصص:", btn: "🚀 ابدئي المغامرة الآن" },
+      en: { dir: "ltr", sub: "Create your digital identity, pick your language, and start your Cybersecurity & Linux journey!", l1: "🌍 1. Choose Platform Language:", l2: "👤 2. Enter Your Hacker Codename:", ph: "e.g., CyberQueen / Shadow / Neo...", l3: "🎭 3. Choose Your Avatar & Specialty:", btn: "🚀 LAUNCH SYSTEM NOW" },
+      fr: { dir: "ltr", sub: "Créez votre identité numérique, choisissez votre langue et commencez l'aventure Cybersécurité !", l1: "🌍 1. Choisissez la langue de la plateforme :", l2: "👤 2. Entrez votre nom de code (Codename) :", ph: "ex : CyberQueen / Shadow / Alex...", l3: "🎭 3. Choisissez votre avatar et spécialité :", btn: "🚀 LANCER LE SYSTÈME" },
+      es: { dir: "ltr", sub: "¡Crea tu identidad digital, elige tu idioma y comienza tu viaje en Ciberseguridad y Linux!", l1: "🌍 1. Elige el idioma de la plataforma:", l2: "👤 2. Escribe tu nombre clave (Codename):", ph: "ej: CyberQueen / Shadow / Leo...", l3: "🎭 3. Elige tu avatar y especialidad:", btn: "🚀 INICIAR SISTEMA AHORA" },
+      ru: { dir: "ltr", sub: "Создайте цифровую личность, выберите язык и начните путь в кибербезопасности и Linux!", l1: "🌍 1. Выберите язык платформы:", l2: "👤 2. Введите ваш позывной (Codename):", ph: "например: CyberQueen / Shadow / Ivan...", l3: "🎭 3. Выберите аватар и специализацию:", btn: "🚀 ЗАПУСТИТЬ СИСТЕМУ" },
+      zh: { dir: "ltr", sub: "创建你的数字身份，选择你的语言，开启网络安全与 Linux 实战之旅！", l1: "🌍 1. 选择平台语言：", l2: "👤 2. 输入你的黑客代号 (Codename)：", ph: "例如：CyberQueen / Shadow / Dragon...", l3: "🎭 3. 选择你的头像与专长：", btn: "🚀 立即启动系统" }
+    };
+
+    let selectedWelcomeLang = 'ar';
+    let selectedAvatarEmoji = '🐉';
+    let selectedSpecialty = 'Cyber Dragon';
+
+    function pickWelcomeLang(lang, btn) {
+      selectedWelcomeLang = lang;
+      document.querySelectorAll('.lang-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (typeof WELCOME_I18N !== 'undefined' && WELCOME_I18N[lang]) {
+        const w = WELCOME_I18N[lang];
+        const card = document.querySelector('.welcome-card');
+        card.style.direction = w.dir;
+        document.querySelector('.welcome-subtitle').textContent = w.sub;
+        const labels = card.querySelectorAll('.welcome-group label');
+        if (labels[0]) labels[0].textContent = w.l1;
+        if (labels[1]) labels[1].textContent = w.l2;
+        if (labels[2]) labels[2].textContent = w.l3;
+        card.querySelectorAll('.welcome-group').forEach(g => g.style.textAlign = w.dir === 'rtl' ? 'right' : 'left');
+        document.getElementById('agentNameInput').placeholder = w.ph;
+        document.querySelector('.launch-btn').textContent = w.btn;
+      }
+    }
+
+    function pickAvatar(emoji, spec, btn) {
+      selectedAvatarEmoji = emoji;
+      selectedSpecialty = spec;
+      document.querySelectorAll('.avatar-choice').forEach(a => a.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function launchAcademy() {
+      const nameVal = document.getElementById('agentNameInput').value.trim() || "Cyber Hero";
+      document.getElementById('hudAvatar').textContent = selectedAvatarEmoji;
+      document.getElementById('hudAgentBadge').textContent = `${nameVal} • ${selectedSpecialty}`;
+      document.getElementById('langSelector').value = selectedWelcomeLang;
+      document.getElementById('welcomeOverlay').style.display = 'none';
+      if (typeof changeLanguage === 'function') changeLanguage(selectedWelcomeLang);
+    }
+  </script>
+
+</body>
+</html>
